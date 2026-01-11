@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Hacked Screen</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:black;
+  overflow:hidden;
+  font-family:monospace;
+  cursor:pointer;
+}
+
+/* ===== تأثير المطر (قوي وواضح) ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,255,0,0.35) 0px,
+      rgba(0,255,0,0.35) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  animation: rain 0.2s linear infinite;
+  z-index:1;
+}
+
+@keyframes rain{
+  from{ background-position-y:0; }
+  to{ background-position-y:400px; }
+}
+
+/* ===== العنوان ===== */
+h1{
+  position:relative;
+  z-index:3;
+  text-align:center;
+  margin-top:40px;
+  color:red;
+  font-size:42px;
+  text-shadow:0 0 15px red;
+}
+
+/* ===== الصورة بالوسط ===== */
+.center-image{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;
+}
+
+.center-image img{
+  max-width:320px;
+  border:2px solid #0f0;
+  box-shadow:0 0 25px #0f0;
+}
+
+/* ===== ملاحظة الصوت ===== */
+.note{
+  position:absolute;
+  bottom:30px;
+  width:100%;
+  text-align:center;
+  color:#ccc;
+  font-size:14px;
+  z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hacked By ناصر العتيبي</h1>
+
+<div class="center-image">
+  <img src="photo.jpg" alt="image">
+</div>
+
+<div class="note">
+اضغط في أي مكان لتشغيل الصوت
+</div>
+
+<audio id="music" loop>
+  <source src="Nightcore.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audio = document.getElementById("music");
+
+document.addEventListener("click", () => {
+  audio.volume = 0.5;
+  audio.play();
+},{ once:true });
+</script>
+
+</body>
+</html>
